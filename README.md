@@ -13,8 +13,8 @@ This package delivers a complete research pipeline in two parts:
   PART 1 — LANDSLIDE SUSCEPTIBILITY PREDICTION (optional, Kaggle or Colab GPU)
             VIF screening, buffer sampling of non-landslide units, nested
             spatial cross-validation of five models, and export of the
-            Random Forest model bundle used in Part 2. Includes the analyses
-            requested by the reviewers (sampling sensitivity, inventory
+            Random Forest model bundle used in Part 2. Includes the
+            supporting analyses (sampling sensitivity, inventory
             representativeness, terrain-matched test, exposure by class).
 
   PART 2 — INTERACTIVE EXPLANATION APPLICATION (main, runs locally)
@@ -39,10 +39,10 @@ DELIVERED FILES — COMPLETE PACKAGE CONTENTS
   ├── plot_roc_models.py                  ROC curves and AUC figure from the
   │                                       outputs of lsm_retrain_kaggle.py
   ├── sampling_sensitivity.py             Effect of the non-landslide sampling
-  │                                       design on AUC and SHAP (Reviewer 1.2)
-  ├── r11_r15_r36_analyses.py             Inventory representativeness, learning
+  │                                       design on AUC and SHAP
+  ├── inventory_analyses.py               Inventory representativeness, learning
   │                                       curve, terrain-matched SMD and exposure
-  │                                       by class (Reviewers 1.1, 1.5, 3.6)
+  │                                       by class
   ├── covariates.xlsx                     All 10,005 slope units: Id, factors, X, Y
   └── SU_2_5_c4.xlsx                      Landslide labels (gives the landslide
                                           slope-unit Ids, Landslide = 1)
@@ -62,7 +62,7 @@ PART 1 — LANDSLIDE SUSCEPTIBILITY PREDICTION (Kaggle or Google Colab)
 
 This part is optional. A ready-to-use model bundle (rf_landslide_bundle.pkl)
 is already provided, so you can go directly to Part 2. Use Part 1 only to
-retrain the model, reproduce the model comparison and the reviewer analyses,
+retrain the model, reproduce the model comparison and the supporting analyses,
 or apply the pipeline to a different dataset.
 
 WHY A GPU NOTEBOOK?
@@ -112,10 +112,10 @@ HOW TO RUN — STEP BY STEP
   STEP 4 — Run the scripts in this order
     exec(open("lsm_retrain_kaggle.py").read())       # model + bundle
     exec(open("plot_roc_models.py").read())          # ROC / AUC figure
-    exec(open("sampling_sensitivity.py").read())     # optional (R1.2)
-    exec(open("r11_r15_r36_analyses.py").read())     # optional (R1.1, R1.5, R3.6)
+    exec(open("sampling_sensitivity.py").read())     # optional
+    exec(open("inventory_analyses.py").read())       # optional
 
-    r11_r15_r36_analyses.py uses validation_results/validation_artefact_scan.csv
+    inventory_analyses.py uses validation_results/validation_artefact_scan.csv
     for the L1 / L2 rates by class: run the artefact scan in the app (Part 2,
     Validation tab) and upload that file first, or the flag columns are
     skipped.
@@ -144,7 +144,7 @@ EXPECTED OUTPUTS
       ratios 1:1 to 1:4, on their own negatives and on random negatives
       (optimism), and Spearman stability of the SHAP ranking
 
-  From r11_r15_r36_analyses.py:
+  From inventory_analyses.py:
     • Table_representativeness.csv (coverage, Kolmogorov–Smirnov / χ²),
       Table_learning_curve.csv, Table_matched_terrain_SMD.csv,
       Table_exposure_by_class.csv, Fig_representativeness_ECDF.png,
@@ -328,7 +328,7 @@ FOLDER STRUCTURE — COMPLETE PACKAGE
   │   ├── lsm_retrain_kaggle.py
   │   ├── plot_roc_models.py
   │   ├── sampling_sensitivity.py
-  │   ├── r11_r15_r36_analyses.py
+  │   ├── inventory_analyses.py
   │   ├── covariates.xlsx
   │   └── SU_2_5_c4.xlsx
   │
@@ -393,3 +393,4 @@ CITATION
   Context    : 2023 Mw 6.8 Al Haouz earthquake, 8 September 2023
 
 ================================================================================
+
